@@ -9,5 +9,6 @@ setup(
     license="BSD 3 clause",
     packages=find_packages(),
     keywords=["learning with rules", "interpretable machine learning"],
-    install_requires=["numpy>=1.10.4", "scikit-learn>=0.17.1", "scipy>=0.17.0", "pandas>=0.18.1"],
+    python_requires=">=3.9",
+    install_requires=["numpy>=1.23.0", "scikit-learn>=1.2.0", "scipy>=1.10.0", "pandas>=1.5.0", "six"],
 )

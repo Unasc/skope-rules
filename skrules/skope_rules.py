@@ -8,7 +8,10 @@ from warnings import warn
 from sklearn.base import BaseEstimator
 from sklearn.utils.validation import check_X_y, check_array, check_is_fitted
 from sklearn.utils.multiclass import check_classification_targets
-from sklearn.utils import indices_to_mask
+try:
+    from sklearn.utils import indices_to_mask
+except ImportError:
+    from sklearn.utils._mask import indices_to_mask
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 from sklearn.ensemble import BaggingClassifier, BaggingRegressor
 from sklearn.tree import _tree
@@ -268,7 +271,7 @@ class SkopeRules(BaseEstimator):
 
         for max_depth in self._max_depths:
             bagging_clf = BaggingClassifier(
-                base_estimator=DecisionTreeClassifier(
+                estimator=DecisionTreeClassifier(
                     max_depth=max_depth,
                     max_features=self.max_features,
                     min_samples_split=self.min_samples_split),
@@ -285,7 +288,7 @@ class SkopeRules(BaseEstimator):
                 verbose=self.verbose)
 
             bagging_reg = BaggingRegressor(
-                base_estimator=DecisionTreeRegressor(
+                estimator=DecisionTreeRegressor(
                     max_depth=max_depth,
                     max_features=self.max_features,
                     min_samples_split=self.min_samples_split),
